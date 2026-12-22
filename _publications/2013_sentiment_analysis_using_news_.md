@@ -1,9 +1,11 @@
 ---
-title: Sentiment Analysis Using News Comments for Public Opinion Mining
+title: "Sentiment Analysis Using News Comments for Public Opinion Mining"
 collection: publications
 category: papers
+topic: early
 permalink: /publication/2013_sentiment_analysis_using_news_
-venue: Journal of Korean Institute of Intelligent Systems
-paperurl: https://scholar.google.com/scholar?cluster=8684869138339770459&hl=en&oi=scholarr
-date: 2013-01-01
+venue: "KIIS Spring Conference"
+authors: "Hana Cho, Yeounoh Chung, Jaedong Lee, Jee-Hyong Lee"
+paperurl: "https://scholar.google.com/scholar?cluster=8684869138339770459&hl=en&oi=scholarr"
+date: 2013-04-01
 ---

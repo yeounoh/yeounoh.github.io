@@ -42,9 +42,14 @@ for rec in root.findall('r'):
     pub_date = f"{year}-01-01" if year.isdigit() and len(year) == 4 else ''
     authors = ", ".join(a.text.strip() for a in pub.findall('author') if a.text)
     
-    # Venue/Collection - often in 'journal' or 'booktitle'
-    venue_element = pub.find('journal') or pub.find('booktitle') or pub.find('publisher')
-    venue = venue_element.text if venue_element is not None else ''
+    # Venue/Collection - often in 'journal', 'booktitle', 'publisher', or 'school'
+    # Avoid `or` on ElementTree elements: leaf elements with no children are falsy.
+    venue_element = next(
+        (el for tag in ('journal', 'booktitle', 'publisher', 'school')
+         if (el := pub.find(tag)) is not None and el.text),
+        None,
+    )
+    venue = venue_element.text.strip() if venue_element is not None else ''
     
     # Find the DOI or URL (usually the first 'ee' element)
     paperurl = next((ee.text for ee in pub.findall('ee') if ee.text and 'doi' in ee.text), '')
